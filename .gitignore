@@ -1,0 +1,8 @@
+node_modules/
+dist/
+tokens.json
+preferences.json
+preferences.json.seed
+compose.override.yml
+*.bak.*
+.DS_Store

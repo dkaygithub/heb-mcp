@@ -1,0 +1,13 @@
+# Copy to compose.override.yml and edit the volume paths for your data dir.
+# Docker compose merges this on top of docker-compose.yml automatically.
+services:
+  heb-mcp:
+    volumes: !override
+      - ./data/tokens.json:/secrets/tokens.json:rw
+      - ./data/preferences.json:/data/preferences.json:rw
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:4321/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
