@@ -1,0 +1,11 @@
+log_mcp service=heb-mcp lines=50
+[heb] startup: loaded session
+[heb] listening on http://0.0.0.0:4321/mcp
+[heb] refreshed tokens (expires 2026-04-14T17:50:58.723Z)
+[heb] refreshed tokens (expires 2026-04-14T17:50:58.723Z)
+[heb] refreshed tokens (expires 2026-04-14T17:50:58.723Z)
+[heb] refreshed tokens (expires 2026-04-14T17:50:58.723Z)
+[prefs] updated Oatly Full Fat Oat Milk product_id=9026509 brand=Oatly
+[heb] refreshed tokens (expires 2026-04-14T17:50:58.723Z)
+[heb] refreshed tokens (expires 2026-04-14T17:50:58.723Z)
+[heb] refreshed tokens (expires 2026-04-14T17:50:58.723Z)

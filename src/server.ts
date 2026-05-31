@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { registerTools } from './tools.js';
+import { logError } from './utils.js';
 import { getClient, getSession, initSession, saveSession } from './session.js';
 
 const PORT = Number(process.env.PORT ?? 4321);
@@ -49,7 +50,7 @@ function buildServer(): McpServer {
 
 async function main() {
   const client = initSession();
-  console.error(
+  logError(
     client ? '[heb] startup: loaded session' : '[heb] startup: no tokens found. Run bootstrap.ts on the host first.',
   );
 
@@ -94,17 +95,17 @@ async function main() {
     try {
       await transport.handleRequest(req, res, req.body);
     } catch (err) {
-      console.error('[heb] /mcp error:', err);
+      logError('[heb] /mcp error:', err);
       if (!res.headersSent) res.status(500).json({ error: String(err) });
     }
   });
 
   app.listen(PORT, HOST, () => {
-    console.error(`[heb] listening on http://${HOST}:${PORT}/mcp`);
+    logError(`[heb] listening on http://${HOST}:${PORT}/mcp`);
   });
 }
 
 main().catch((err) => {
-  console.error('[heb] fatal:', err);
+  logError('[heb] fatal:', err);
   process.exit(1);
 });
