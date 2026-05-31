@@ -54,5 +54,5 @@ const getClient = () => mockClient as any;
   assert.equal(result.structuredContent?.list_id, "list123");
   assert.equal(result.structuredContent?.product_id, "prod456");
   assert.equal(result.structuredContent?.quantity, 2);
-  console.log("add_item_to_shopping_list test passed");
+
 })();
