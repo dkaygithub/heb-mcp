@@ -6,9 +6,10 @@
  */
 
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { type HEBClient, type HEBCookies, type HEBSession, type ShoppingContext, formatter } from 'heb-sdk-unofficial';
+import type { HEBClient, type HEBCookies, type HEBSession, type ShoppingContext, formatter, addItemToShoppingList } from 'heb-sdk-unofficial';
 import { z } from 'zod';
 import { getSessionStatus, saveSessionToFile } from './session.js';
+import { logError } from './utils.js';
 import {
   annotateSearchResults,
   deletePreference,

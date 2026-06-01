@@ -1,4 +1,5 @@
 import { promises as fs } from 'node:fs';
+import { logError } from './utils.js';
 import path from 'node:path';
 
 export type Preference = {
@@ -69,7 +70,7 @@ export async function upsertPreference(
     created = true;
   }
   await writeFile(file, data);
-  console.error(
+  logError(
     `[prefs] ${created ? 'created' : 'updated'} ${record.name} product_id=${record.product_id} brand=${record.brand ?? '-'}`,
   );
   return { created, preference: record };
@@ -85,7 +86,7 @@ export async function deletePreference(
   const deleted = data.preferences.length < before;
   if (deleted) {
     await writeFile(file, data);
-    console.error(`[prefs] deleted ${name}`);
+    logError(`[prefs] deleted ${name}`);
   }
   return { deleted };
 }

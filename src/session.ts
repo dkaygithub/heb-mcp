@@ -77,12 +77,12 @@ function loadStored(): StoredTokens | null {
     const raw = fs.readFileSync(TOKEN_FILE, 'utf-8');
     const parsed = JSON.parse(raw) as StoredTokens;
     if (!parsed.access_token) {
-      console.error(`[heb] tokens file missing access_token: ${TOKEN_FILE}`);
+      logError(`[heb] tokens file missing access_token: ${TOKEN_FILE}`);
       return null;
     }
     return parsed;
   } catch (err) {
-    console.error('[heb] failed to read tokens:', err);
+    logError('[heb] failed to read tokens:', err);
     return null;
   }
 }
@@ -108,7 +108,7 @@ function buildSession(stored: StoredTokens): HEBSession {
     const next = storedFromSession(session, currentStored ?? stored);
     currentStored = next;
     await writeTokensAtomic(next);
-    console.error(`[heb] refreshed tokens (expires ${next.expires_at})`);
+    logError(`[heb] refreshed tokens (expires ${next.expires_at})`);
   };
 
   return session;
