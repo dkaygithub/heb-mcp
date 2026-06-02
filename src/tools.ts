@@ -600,7 +600,7 @@ Returns structuredContent: { product }.
       description: "Add a product to the cart or update its quantity",
       inputSchema: {
         product_id: z.string().describe("Product ID"),
-        quantity: z.number().min(1).max(99).describe("Quantity to set"),
+        quantity: z.number().min(0.01).max(99).describe("Quantity to set (fractional allowed)"),
         sku_id: z
           .string()
           .optional()
